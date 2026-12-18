@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <header class="page-header">
+      <div>
+        <p class="welcome">WELCOME BACK!</p>
+        <h1>TaskFlow 👋</h1>
+        <p class="subtitle">Plan your work. Achieve your goals.</p>
+      </div>
+      <div class="date-label">Task Management</div>
+    </header>
+
+    <!-- Statistics -->
+    <section class="stats">
+      <div class="stat-card total">
+        <div class="stat-top">
+          <span>Total Tasks</span>
+          <span class="stat-symbol">▤</span>
+        </div>
+        <h2>06</h2>
+        <p>Tasks in your workspace</p>
+      </div>
+
+      <div class="stat-card pending">
+        <div class="stat-top">
+          <span>To Do</span>
+          <span class="stat-symbol">◷</span>
+        </div>
+        <h2>03</h2>
+        <p>Waiting to be started</p>
+      </div>
+
+      <div class="stat-card progress">
+        <div class="stat-top">
+          <span>In Progress</span>
+          <span class="stat-symbol">↗</span>
+        </div>
+        <h2>02</h2>
+        <p>Currently working on</p>
+      </div>
+
+      <div class="stat-card completed">
+        <div class="stat-top">
+          <span>Completed</span>
+          <span class="stat-symbol">✓</span>
+        </div>
+        <h2>01</h2>
+        <p>Successfully finished</p>
+      </div>
+    </section>
+
+    <!-- Create Task -->
+    <section class="create-section" id="create-task">
+      <div class="section-heading">
+        <div>
+          <span class="section-tag">QUICK CREATE</span>
+          <h2>Create a New Task</h2>
+          <p>Add something important to your task list.</p>
+        </div>
+        <div class="create-icon">＋</div>
+      </div>
+
+      <form class="add-task-form" action="#">
+        <div class="form-group">
+          <label for="taskInput">Task Name</label>
+          <input
+            type="text"
+            id="taskInput"
+            class="task-input"
+            placeholder="Enter your task here..."
+            aria-label="Task title"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="prioritySelect">Choose Priority</label>
+          <select id="prioritySelect" class="priority-select">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <button type="submit" class="add-btn">＋ Create Task</button>
+      </form>
+    </section>
+
+    <!-- Kanban Board -->
+    <section class="board-section" id="board">
+      <div class="board-heading">
+        <div>
+          <h2>My Task Board</h2>
+          <p>Track your daily activities</p>
+        </div>
+        <span class="board-label">6 Tasks</span>
+      </div>
+
+      <div class="board">
+
+        <!-- To Do -->
+        <section class="column" data-status="todo">
+          <div class="column-header todo-header">
+            <h2>To Do</h2>
+            <span class="task-count">(3)</span>
+          </div>
+
+          <div class="task-list">
+            <article class="task-card">
+              <h3 class="task-title">Design header and navigation</h3>
+              <div class="task-meta">
+                <span class="priority priority-high">High</span>
+                <time class="due-date" datetime="2026-12-20">Dec 20</time>
+              </div>
+            </article>
+
+            <article class="task-card">
+              <h3 class="task-title">Set up GitHub repository</h3>
+              <div class="task-meta">
+                <span class="priority priority-medium">Medium</span>
+                <time class="due-date" datetime="2026-12-21">Dec 21</time>
+              </div>
+            </article>
+
+            <article class="task-card">
+              <h3 class="task-title">Write project README</h3>
+              <div class="task-meta">
+                <span class="priority priority-low">Low</span>
+                <time class="due-date" datetime="2026-12-22">Dec 22</time>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- In Progress -->
+        <section class="column" data-status="in-progress">
+          <div class="column-header progress-header">
+            <h2>In Progress</h2>
+            <span class="task-count">(2)</span>
+          </div>
+
+          <div class="task-list">
+            <article class="task-card">
+              <h3 class="task-title">Build CSS Grid board layout</h3>
+              <div class="task-meta">
+                <span class="priority priority-high">High</span>
+                <time class="due-date" datetime="2026-12-19">Dec 19</time>
+              </div>
+            </article>
+
+            <article class="task-card">
+              <h3 class="task-title">Style priority badge variables</h3>
+              <div class="task-meta">
+                <span class="priority priority-medium">Medium</span>
+                <time class="due-date" datetime="2026-12-20">Dec 20</time>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Completed -->
+        <section class="column" data-status="done">
+          <div class="column-header done-header">
+            <h2>Completed</h2>
+            <span class="task-count">(1)</span>
+          </div>
+
+          <div class="task-list">
+            <article class="task-card">
+              <h3 class="task-title">Create project folder and files</h3>
+              <div class="task-meta">
+                <span class="priority priority-low">Low</span>
+                <time class="due-date" datetime="2026-12-18">Dec 18</time>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
