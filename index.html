@@ -43,6 +43,21 @@
       </form>
     </section>
 
+    <!-- Search and Import -->
+    <section class="board-tools">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="🔍 Search tasks by title..."
+      >
+
+      <button type="button" id="importBtn" class="import-btn">
+        Import Sample Tasks
+      </button>
+    </section>
+
+    <p id="message" role="status" aria-live="polite"></p>
+
     <!-- Task Board -->
     <h2 class="board-title" id="board">My Task Board</h2>
 
@@ -51,107 +66,25 @@
       <!-- To Do -->
       <div class="column" data-status="todo">
         <h3>🟣 To Do <span class="task-count" id="todoHeading">(3)</span></h3>
-
-        <div class="task-list" id="todoList">
-
-          <article class="task-card" data-id="1">
-            <h4 class="task-title">Design header and navigation</h4>
-            <div class="task-meta">
-              <span class="priority priority-high">High</span>
-              <time>Dec 20</time>
-            </div>
-            <div class="task-actions">
-              <button class="move-task" data-id="1">Move →</button>
-              <button class="delete" data-id="1">Delete</button>
-            </div>
-          </article>
-
-          <article class="task-card" data-id="2">
-            <h4 class="task-title">Set up GitHub repository</h4>
-            <div class="task-meta">
-              <span class="priority priority-medium">Medium</span>
-              <time>Dec 21</time>
-            </div>
-            <div class="task-actions">
-              <button class="move-task" data-id="2">Move →</button>
-              <button class="delete" data-id="2">Delete</button>
-            </div>
-          </article>
-
-          <article class="task-card" data-id="3">
-            <h4 class="task-title">Write project README</h4>
-            <div class="task-meta">
-              <span class="priority priority-low">Low</span>
-              <time>Dec 22</time>
-            </div>
-            <div class="task-actions">
-              <button class="move-task" data-id="3">Move →</button>
-              <button class="delete" data-id="3">Delete</button>
-            </div>
-          </article>
-
-        </div>
+        <div class="task-list" id="todoList"></div>
       </div>
 
       <!-- In Progress -->
       <div class="column" data-status="in-progress">
         <h3>🔵 In Progress <span class="task-count" id="progressHeading">(2)</span></h3>
-
-        <div class="task-list" id="progressList">
-
-          <article class="task-card" data-id="4">
-            <h4 class="task-title">Build CSS Grid board layout</h4>
-            <div class="task-meta">
-              <span class="priority priority-high">High</span>
-              <time>Dec 19</time>
-            </div>
-            <div class="task-actions">
-              <button class="move-task" data-id="4">Move →</button>
-              <button class="delete" data-id="4">Delete</button>
-            </div>
-          </article>
-
-          <article class="task-card" data-id="5">
-            <h4 class="task-title">Style priority badges</h4>
-            <div class="task-meta">
-              <span class="priority priority-medium">Medium</span>
-              <time>Dec 20</time>
-            </div>
-            <div class="task-actions">
-              <button class="move-task" data-id="5">Move →</button>
-              <button class="delete" data-id="5">Delete</button>
-            </div>
-          </article>
-
-        </div>
+        <div class="task-list" id="progressList"></div>
       </div>
 
       <!-- Completed -->
       <div class="column" data-status="done">
         <h3>🟢 Completed <span class="task-count" id="doneHeading">(1)</span></h3>
-
-        <div class="task-list" id="doneList">
-
-          <article class="task-card" data-id="6">
-            <h4 class="task-title">Create project folder and files</h4>
-            <div class="task-meta">
-              <span class="priority priority-low">Low</span>
-              <time>Dec 18</time>
-            </div>
-            <div class="task-actions">
-              <button class="move-task" data-id="6">Move →</button>
-              <button class="delete" data-id="6">Delete</button>
-            </div>
-          </article>
-
-        </div>
+        <div class="task-list" id="doneList"></div>
       </div>
 
     </section>
   </main>
 </div>
 
-<!-- JavaScript Connection -->
 <script src="./script.js"></script>
 
 </body>

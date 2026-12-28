@@ -1,3 +1,5 @@
+
+/* General Styling */
 * {
   margin: 0;
   padding: 0;
@@ -119,6 +121,56 @@ input, select {
   background: #ffda89;
 }
 
+/* Week 3: Search and Import */
+.board-tools {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.board-tools input {
+  flex: 1;
+  border: 1px solid #ccc;
+  background: white;
+  outline: none;
+}
+
+.board-tools input:focus {
+  border: 2px solid #6955bc;
+}
+
+.import-btn {
+  background: #5144a1;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.import-btn:hover {
+  background: #392e83;
+}
+
+.import-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Messages */
+#message {
+  margin-bottom: 15px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #5144a1;
+}
+
+#message.error {
+  color: #dc2626;
+}
+
+#message.success {
+  color: #16834a;
+}
+
 /* Kanban Board */
 .board-title {
   margin-bottom: 18px;
@@ -157,11 +209,17 @@ input, select {
   gap: 12px;
 }
 
+/* Task Cards */
 .task-card {
   background: white;
   padding: 17px;
   border-radius: 10px;
   border: 1px solid #eee;
+  transition: transform 0.2s;
+}
+
+.task-card:hover {
+  transform: translateY(-3px);
 }
 
 .task-title {
@@ -201,6 +259,13 @@ input, select {
 }
 
 /* Task Controls */
+.task-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
 .move-task {
   width: auto;
   padding: 7px;
@@ -210,6 +275,10 @@ input, select {
   border-radius: 6px;
   font-size: 12px;
   cursor: pointer;
+}
+
+.move-task:hover {
+  background: #dcd8f5;
 }
 
 .delete {
@@ -234,26 +303,6 @@ input, select {
   text-align: center;
   padding: 20px 5px;
   font-size: 14px;
-}
-
-/* Week 2: Task Actions */
-.task-actions {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: 12px;
-}
-
-.move-task:hover {
-  background: #dcd8f5;
-}
-
-.task-card {
-  transition: transform 0.2s;
-}
-
-.task-card:hover {
-  transform: translateY(-3px);
 }
 
 /* Responsive */
@@ -303,5 +352,13 @@ input, select {
   .stats {
     grid-template-columns: repeat(2, 1fr);
   }
-}
 
+  .board-tools {
+    flex-direction: column;
+  }
+
+  .board-tools input,
+  .import-btn {
+    width: 100%;
+  }
+}
