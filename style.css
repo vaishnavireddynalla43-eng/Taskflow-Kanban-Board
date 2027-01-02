@@ -1,5 +1,8 @@
 
-/* General Styling */
+/* =========================
+   GENERAL
+========================= */
+
 * {
   margin: 0;
   padding: 0;
@@ -17,9 +20,18 @@ body {
   min-height: 100vh;
 }
 
+/* =========================
+   SIDEBAR
+========================= */
+
 .sidebar a:hover,
 .sidebar .active {
   background: #5144a1;
+}
+
+.sidebar a:focus-visible {
+  outline: 3px solid #f2c76e;
+  outline-offset: 2px;
 }
 
 .profile {
@@ -27,7 +39,10 @@ body {
   font-size: 55px;
 }
 
-/* Main */
+/* =========================
+   MAIN
+========================= */
+
 main {
   flex: 1;
   min-width: 0;
@@ -53,7 +68,10 @@ header span {
   font-size: 15px;
 }
 
-/* Statistics */
+/* =========================
+   STATISTICS
+========================= */
+
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -78,7 +96,10 @@ header span {
   font-size: 27px;
 }
 
-/* Create Task */
+/* =========================
+   CREATE TASK
+========================= */
+
 .create {
   background: linear-gradient(120deg, #302c65, #6955bc);
   color: white;
@@ -99,14 +120,17 @@ header span {
   gap: 12px;
 }
 
-input, select, button {
+input,
+select,
+button {
   padding: 14px;
   border: 0;
   border-radius: 8px;
   font-size: 13px;
 }
 
-input, select {
+input,
+select {
   min-width: 0;
 }
 
@@ -121,7 +145,10 @@ input, select {
   background: #ffda89;
 }
 
-/* Week 3: Search and Import */
+/* =========================
+   SEARCH AND IMPORT
+========================= */
+
 .board-tools {
   display: flex;
   gap: 12px;
@@ -155,7 +182,10 @@ input, select {
   cursor: not-allowed;
 }
 
-/* Messages */
+/* =========================
+   MESSAGES
+========================= */
+
 #message {
   margin-bottom: 15px;
   font-size: 14px;
@@ -171,7 +201,10 @@ input, select {
   color: #16834a;
 }
 
-/* Kanban Board */
+/* =========================
+   KANBAN BOARD
+========================= */
+
 .board-title {
   margin-bottom: 18px;
 }
@@ -187,6 +220,7 @@ input, select {
   padding: 20px;
   border-radius: 12px;
   min-width: 0;
+  transition: background 0.2s, border 0.2s;
 }
 
 .column h3 {
@@ -204,22 +238,37 @@ input, select {
   border-color: #48b88a;
 }
 
+/* Task lists */
+
 .task-list {
   display: grid;
   gap: 12px;
+  min-height: 100px;
+  padding: 5px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  transition: background 0.2s, border 0.2s;
 }
 
-/* Task Cards */
+/* =========================
+   TASK CARDS
+========================= */
+
 .task-card {
   background: white;
   padding: 17px;
   border-radius: 10px;
   border: 1px solid #eee;
-  transition: transform 0.2s;
+  transition: transform 0.2s, opacity 0.2s;
+  cursor: grab;
 }
 
 .task-card:hover {
   transform: translateY(-3px);
+}
+
+.task-card:active {
+  cursor: grabbing;
 }
 
 .task-title {
@@ -236,7 +285,10 @@ input, select {
   flex-wrap: wrap;
 }
 
-/* Priority */
+/* =========================
+   PRIORITY
+========================= */
+
 .priority {
   padding: 5px 10px;
   border-radius: 15px;
@@ -258,7 +310,10 @@ input, select {
   color: #319969;
 }
 
-/* Task Controls */
+/* =========================
+   TASK CONTROLS
+========================= */
+
 .task-actions {
   display: flex;
   gap: 6px;
@@ -305,8 +360,51 @@ input, select {
   font-size: 14px;
 }
 
-/* Responsive */
+/* =========================
+   WEEK 4: DRAG AND DROP
+========================= */
+
+/* Draggable task */
+
+.task-card[draggable="true"] {
+  cursor: grab;
+  user-select: none;
+}
+
+/* While dragging */
+
+.task-card.dragging {
+  opacity: 0.4;
+  transform: scale(0.97);
+  cursor: grabbing;
+}
+
+/* Highlight target column */
+
+.task-list.drag-over {
+  background: #e8e4ff;
+  border: 2px dashed #5144a1;
+  min-height: 120px;
+}
+
+/* =========================
+   WEEK 4: ACCESSIBILITY
+========================= */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.sidebar a:focus-visible {
+  outline: 3px solid #6955bc;
+  outline-offset: 3px;
+}
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
 @media (max-width: 950px) {
+
   .stats {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -314,9 +412,15 @@ input, select {
   .board {
     grid-template-columns: 1fr;
   }
+
 }
 
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
 @media (max-width: 600px) {
+
   .layout {
     display: block;
   }
@@ -345,6 +449,10 @@ input, select {
     padding: 15px;
   }
 
+  header h1 {
+    font-size: 23px;
+  }
+
   .add-task-form {
     grid-template-columns: 1fr;
   }
@@ -361,4 +469,45 @@ input, select {
   .import-btn {
     width: 100%;
   }
+
+}
+
+/* =========================
+   SMALL MOBILE: 375px
+========================= */
+
+@media (max-width: 375px) {
+
+  main {
+    padding: 10px;
+  }
+
+  .create {
+    padding: 15px;
+  }
+
+  .stats {
+    gap: 8px;
+  }
+
+  .stats div {
+    padding: 14px;
+  }
+
+  .stats h2 {
+    font-size: 22px;
+  }
+
+  .column {
+    padding: 12px;
+  }
+
+  .task-card {
+    padding: 13px;
+  }
+
+  .task-actions {
+    flex-wrap: wrap;
+  }
+
 }

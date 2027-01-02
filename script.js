@@ -1,3 +1,4 @@
+
 const taskForm = document.getElementById("taskForm");
 const taskInput = document.getElementById("taskInput");
 const priorityInput = document.getElementById("priorityInput");
@@ -5,92 +6,47 @@ const searchInput = document.getElementById("searchInput");
 const importBtn = document.getElementById("importBtn");
 const message = document.getElementById("message");
 
-// LocalStorage key
 const STORAGE_KEY = "taskflowTasks";
 
-// Existing Week 2 tasks
 const defaultTasks = [
-    {
-        id: 1,
-        title: "Design header and navigation",
-        priority: "high",
-        date: "Dec 20",
-        status: "todo"
-    },
-    {
-        id: 2,
-        title: "Set up GitHub repository",
-        priority: "medium",
-        date: "Dec 21",
-        status: "todo"
-    },
-    {
-        id: 3,
-        title: "Write project README",
-        priority: "low",
-        date: "Dec 22",
-        status: "todo"
-    },
-    {
-        id: 4,
-        title: "Build CSS Grid board layout",
-        priority: "high",
-        date: "Dec 19",
-        status: "in-progress"
-    },
-    {
-        id: 5,
-        title: "Style priority badges",
-        priority: "medium",
-        date: "Dec 20",
-        status: "in-progress"
-    },
-    {
-        id: 6,
-        title: "Create project folder and files",
-        priority: "low",
-        date: "Dec 18",
-        status: "done"
-    }
+    { id: 1, title: "Design header and navigation", priority: "high", date: "Dec 20", status: "todo" },
+    { id: 2, title: "Set up GitHub repository", priority: "medium", date: "Dec 21", status: "todo" },
+    { id: 3, title: "Write project README", priority: "low", date: "Dec 22", status: "todo" },
+    { id: 4, title: "Build CSS Grid board layout", priority: "high", date: "Dec 19", status: "in-progress" },
+    { id: 5, title: "Style priority badges", priority: "medium", date: "Dec 20", status: "in-progress" },
+    { id: 6, title: "Create project folder and files", priority: "low", date: "Dec 18", status: "done" }
 ];
 
-// Load tasks from LocalStorage
+// Load tasks
 function loadTasks() {
     try {
         const savedTasks = localStorage.getItem(STORAGE_KEY);
 
-        if (savedTasks === null) {
-            return defaultTasks;
-        }
+        if (savedTasks === null) return defaultTasks;
 
         const parsedTasks = JSON.parse(savedTasks);
 
-        return Array.isArray(parsedTasks) ? parsedTasks : [];
+        return Array.isArray(parsedTasks) ? parsedTasks : defaultTasks;
 
     } catch (error) {
         console.error("Error loading tasks:", error);
-        return [];
+        return defaultTasks;
     }
 }
 
-// Main tasks array
 let tasks = loadTasks();
 
-// Find next available ID
 let nextId = tasks.reduce((max, task) => {
     return Math.max(max, Number(task.id) || 0);
 }, 0) + 1;
 
-// WEEK 3 FEATURE 1: Save tasks
+// Save tasks
 function saveTasks() {
     try {
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(tasks)
-        );
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
     } catch (error) {
         console.error("Error saving tasks:", error);
-        showMessage("Unable to save tasks in this browser.", "error");
+        showMessage("Unable to save tasks.", "error");
     }
 }
 
@@ -122,7 +78,6 @@ function render() {
     progressList.innerHTML = "";
     doneList.innerHTML = "";
 
-    // WEEK 3 FEATURE 3: Search filtering
     const searchText = searchInput.value.toLowerCase().trim();
 
     const filteredTasks = tasks.filter(task =>
@@ -132,8 +87,12 @@ function render() {
     filteredTasks.forEach(task => {
 
         const card = document.createElement("article");
+
         card.className = "task-card";
         card.dataset.id = task.id;
+
+        // WEEK 4: Enable drag and drop
+        card.setAttribute("draggable", "true");
 
         const priority = ["low", "medium", "high"].includes(task.priority)
             ? task.priority
@@ -153,13 +112,19 @@ function render() {
             </div>
 
             <div class="task-actions">
-                <button class="move-task" data-id="${task.id}">
+
+                <button class="move-task"
+                    data-id="${task.id}"
+                    aria-label="Move ${escapeHTML(task.title)} to next column">
                     Move →
                 </button>
 
-                <button class="delete" data-id="${task.id}">
+                <button class="delete"
+                    data-id="${task.id}"
+                    aria-label="Delete ${escapeHTML(task.title)}">
                     Delete
                 </button>
+
             </div>
         `;
 
@@ -174,14 +139,13 @@ function render() {
         }
     });
 
-    // Empty messages
     [todoList, progressList, doneList].forEach(list => {
         if (list.children.length === 0) {
             list.innerHTML = `<p class="empty">No tasks found</p>`;
         }
     });
 
-    // Update statistics using all tasks, not filtered tasks
+    // Update statistics
     const todo = tasks.filter(t => t.status === "todo").length;
     const progress = tasks.filter(t => t.status === "in-progress").length;
     const done = tasks.filter(t => t.status === "done").length;
@@ -196,7 +160,7 @@ function render() {
     document.getElementById("doneHeading").textContent = `(${done})`;
 }
 
-// Add new task
+// Add task
 taskForm.addEventListener("submit", function(e) {
 
     e.preventDefault();
@@ -223,7 +187,7 @@ taskForm.addEventListener("submit", function(e) {
     showMessage("Task added successfully!", "success");
 });
 
-// Move and Delete using event delegation
+// Move and delete tasks
 document.getElementById("taskBoard").addEventListener("click", function(e) {
 
     const button = e.target.closest("button");
@@ -231,13 +195,11 @@ document.getElementById("taskBoard").addEventListener("click", function(e) {
     if (!button) return;
 
     const id = Number(button.dataset.id);
+    const task = tasks.find(t => t.id === id);
 
-    // Move task
+    if (!task) return;
+
     if (button.classList.contains("move-task")) {
-
-        const task = tasks.find(t => t.id === id);
-
-        if (!task) return;
 
         if (task.status === "todo") {
             task.status = "in-progress";
@@ -251,21 +213,129 @@ document.getElementById("taskBoard").addEventListener("click", function(e) {
 
         saveTasks();
         render();
+
         showMessage("Task moved successfully!", "success");
     }
 
-    // Delete task
     else if (button.classList.contains("delete")) {
 
         tasks = tasks.filter(t => t.id !== id);
 
         saveTasks();
         render();
+
         showMessage("Task deleted successfully!", "success");
     }
 });
 
-// WEEK 3 FEATURE 2: Import sample tasks from API
+// =====================================
+// WEEK 4: DRAG AND DROP
+// =====================================
+
+const taskBoard = document.getElementById("taskBoard");
+
+// Drag start
+taskBoard.addEventListener("dragstart", function(e) {
+
+    const card = e.target.closest(".task-card");
+
+    if (!card) return;
+
+    e.dataTransfer.setData("text/plain", card.dataset.id);
+    e.dataTransfer.effectAllowed = "move";
+
+    card.classList.add("dragging");
+});
+
+// Allow dropping on columns
+taskBoard.addEventListener("dragover", function(e) {
+
+    const list = e.target.closest(
+        "#todoList, #progressList, #doneList"
+    );
+
+    if (!list) return;
+
+    e.preventDefault();
+
+    e.dataTransfer.dropEffect = "move";
+
+    clearHighlights();
+    list.classList.add("drag-over");
+});
+
+// Remove highlight when leaving column
+taskBoard.addEventListener("dragleave", function(e) {
+
+    const list = e.target.closest(
+        "#todoList, #progressList, #doneList"
+    );
+
+    if (!list) return;
+
+    if (!list.contains(e.relatedTarget)) {
+        list.classList.remove("drag-over");
+    }
+});
+
+// Drop task into another column
+taskBoard.addEventListener("drop", function(e) {
+
+    const list = e.target.closest(
+        "#todoList, #progressList, #doneList"
+    );
+
+    if (!list) return;
+
+    e.preventDefault();
+
+    const id = Number(e.dataTransfer.getData("text/plain"));
+
+    const task = tasks.find(t => t.id === id);
+
+    if (!task) return;
+
+    if (list.id === "todoList") {
+        task.status = "todo";
+    }
+    else if (list.id === "progressList") {
+        task.status = "in-progress";
+    }
+    else if (list.id === "doneList") {
+        task.status = "done";
+    }
+
+    clearHighlights();
+
+    saveTasks();
+    render();
+
+    showMessage("Task moved successfully!", "success");
+});
+
+// Drag end
+taskBoard.addEventListener("dragend", function(e) {
+
+    const card = e.target.closest(".task-card");
+
+    if (card) {
+        card.classList.remove("dragging");
+    }
+
+    clearHighlights();
+});
+
+// Remove column highlights
+function clearHighlights() {
+
+    document.querySelectorAll(
+        "#todoList, #progressList, #doneList"
+    ).forEach(list => {
+        list.classList.remove("drag-over");
+    });
+}
+
+// Import sample tasks
 importBtn.addEventListener("click", async function() {
 
     importBtn.disabled = true;
@@ -308,7 +378,7 @@ importBtn.addEventListener("click", async function() {
         console.error("Import error:", error);
 
         showMessage(
-            "Unable to import tasks. Please check your internet connection and try again.",
+            "Unable to import tasks. Check your internet connection.",
             "error"
         );
 
@@ -321,9 +391,7 @@ importBtn.addEventListener("click", async function() {
 });
 
 // Live search
-searchInput.addEventListener("input", function() {
-    render();
-});
+searchInput.addEventListener("input", render);
 
 // Initial rendering
 render();

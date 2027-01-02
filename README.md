@@ -1,23 +1,35 @@
-# TaskFlow - Kanban Board
+# TaskFlow – Kanban Board
 
 ## About
-TaskFlow is a simple and responsive Kanban Board application designed to manage daily tasks efficiently. It helps users organize tasks into different stages and track their progress.
+TaskFlow is a responsive Kanban Board application developed to organize, manage and track daily tasks efficiently.
 
 ## Features
-- Three columns: To Do, In Progress and Done
-- Add new tasks dynamically
-- Move tasks between columns
-- Delete tasks
-- High, Medium and Low priority labels
-- Task due dates
-- Automatic task count updates
-- Dynamic task management using JavaScript
-- Responsive design for different screen sizes
+- Three columns: To Do, In Progress and Done.
+- Add new tasks with priority levels.
+- Move tasks between columns.
+- Delete tasks.
+- Drag and Drop tasks between columns.
+- Save tasks using Local Storage.
+- Import sample tasks using an API.
+- Search tasks by title.
+- Filter tasks by priority and status.
+- Responsive design.
+- Loading and error messages.
+- User-friendly interface.
 
 ## Technologies Used
-- HTML5
-- CSS3
+- HTML
+- CSS
 - JavaScript
+- HTML Drag and Drop API
+- Local Storage
+- JSONPlaceholder API
+
+## Project Deployment
+https://github.com/vaishnavireddynalla43-eng
+
+## GitHub Repository
+https://github.com/vaishnavireddynalla43-eng/Taskflow-Kanban-Board
 
 ## Project Structure
 - `index.html` - Application structure
@@ -25,7 +37,7 @@ TaskFlow is a simple and responsive Kanban Board application designed to manage 
 - `script.js` - Task management functionality
 
 ## Live Demo
-[View TaskFlow Kanban Board](https://vaishnavireddynalla43-eng.github.io/Taskflow-Kanban-Board/)
+(https://vaishnavireddynalla43-eng.github.io/Taskflow-Kanban-Board/)
 
 ## Author
-N. Vaishnavi Reddy
+Nalla Vyshnavi
